@@ -5,8 +5,8 @@ import (
 )
 
 type ConfigServiceInterface interface {
-	ListConfig() ([]ConfigModel, error)
-	FindById(configId int) (ConfigModel, error)
+	ListConfig() ([]*ConfigModel, error)
+	FindById(configId string) (*ConfigModel, error)
 }
 
 type ConfigService struct {
@@ -18,11 +18,18 @@ func NewConfigService(repo ConfigRepositoryInterface, log *logger.Logger) Config
 	return &ConfigService{repo: repo, log: log}
 }
 
-func (svc *ConfigService) ListConfig() ([]ConfigModel, error) {
-	return nil, nil
+func (svc *ConfigService) ListConfig() ([]*ConfigModel, error) {
+	configModels, err := svc.repo.ListConfig()
+	if err != nil {
+		return nil, err
+	}
+	return configModels, nil
 }
-func (svc ConfigService) FindById(configId int) (ConfigModel, error) {
-	var configModel ConfigModel
+func (svc ConfigService) FindById(configId string) (*ConfigModel, error) {
+	configModel, err := svc.repo.FindById(configId)
+	if err != nil {
+		return nil, err
+	}
 	return configModel, nil
 }
 

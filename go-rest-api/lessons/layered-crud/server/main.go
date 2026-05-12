@@ -6,7 +6,6 @@ import (
 	psg "apigateway-management-project/pkg/db"
 	"apigateway-management-project/pkg/logger"
 	"fmt"
-	log2 "log"
 	"net/http"
 	"time"
 
@@ -28,14 +27,6 @@ func main() {
 	log.Info("Connect to Oracle Db")
 
 	routers := chi.NewRouter()
-	/*routeMap := make(map[string]string)
-	routeMaps :=     make([],map[string]string,1,1)
-	rt:=make(map[string]string)
-	rt[""]=""
-	routeMaps= append(routeMaps , rt)
-	//keyvalueslice := make([] map[string]interface{}, 1, 1)
-	routeMap["/api/v1/config_entity/list"] = "GET"
-	routeMap["/api/v1/config_entity/register"] = "POST"*/
 
 	configRepo := config_entity.NewConfigRepository(oracleDb)
 	configService := config_entity.NewConfigService(configRepo, log)
