@@ -1,0 +1,75 @@
+package main
+
+import "fmt"
+
+const (
+	PartyStatusGuest = iota
+	PartyStatusDeComplete
+	PartyStatusNotComplete
+)
+const (
+	PROVINCECODE_MAZANDARAN = iota + 11
+	_
+	PROVINCECODE_ISFEHAN
+	_
+	_
+	_
+	PROVINCECODE_GOLESTAN
+	_
+	_
+	_
+	PROVINCECODE_TEHRAN
+	_
+	PROVINCECODE_SEMNAN
+	PROVINCECODE_ZANJAN
+	PROVINCECODE_GHOM
+	PROVINCECODE_ALBORZ
+)
+
+const (
+	PROVINCETITLE_MAZANDARAN = "مازندران"
+	PROVINCETITLE_ISFEHAN    = "اسفهان"
+	PROVINCETITLE_GOLESTAN   = "گلستان"
+	PROVINCETITLE_TEHRAN     = "تهران"
+	PROVINCETITLE_SEMNAN     = "سمنان"
+	PROVINCETITLE_ZANJAN     = "زنجان"
+	PROVINCETITLE_GHOM       = "قم"
+	PROVINCETITLE_ALBORZ     = "البرز"
+	PROVINCETITLE_UNKNOWN    = "نامشخص"
+)
+
+type ProvinceCode byte
+
+func (p ProvinceCode) ProvinceTitle2() string {
+	return []string{PROVINCETITLE_MAZANDARAN, PROVINCETITLE_ISFEHAN, PROVINCETITLE_GOLESTAN,
+		PROVINCETITLE_TEHRAN, PROVINCETITLE_SEMNAN, PROVINCETITLE_ZANJAN, PROVINCETITLE_GHOM,
+		PROVINCETITLE_ALBORZ}[p]
+}
+
+func (p ProvinceCode) ProvinceTitle() string {
+	switch p {
+	case PROVINCECODE_MAZANDARAN:
+		return PROVINCETITLE_MAZANDARAN
+	case PROVINCECODE_ISFEHAN:
+		return PROVINCETITLE_ISFEHAN
+	case PROVINCECODE_GOLESTAN:
+		return PROVINCETITLE_GOLESTAN
+	case PROVINCECODE_TEHRAN:
+		return PROVINCETITLE_TEHRAN
+	case PROVINCECODE_SEMNAN:
+		return PROVINCETITLE_SEMNAN
+	case PROVINCECODE_ZANJAN:
+		return PROVINCETITLE_ZANJAN
+	case PROVINCECODE_GHOM:
+		return PROVINCETITLE_GHOM
+	case PROVINCECODE_ALBORZ:
+		return PROVINCETITLE_ALBORZ
+	default:
+		return PROVINCETITLE_UNKNOWN
+	}
+}
+func main() {
+	fmt.Println("guest party status:", PartyStatusGuest)
+	pcode := ProvinceCode(11)
+	fmt.Println(pcode.ProvinceTitle())
+}

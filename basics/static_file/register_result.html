@@ -1,0 +1,20 @@
+<html xmlns="http://www.w3.org/1999/html" xmlns="http://www.w3.org/1999/html">
+<head>
+    <title>go and static page</title>
+</head>
+<script language="JavaScript">
+    function names(){
+        const urlParams = new URLSearchParams(window.location.search);
+        document.getElementById("fname").innerHTML=urlParams.get('first_name')
+        document.getElementById("lname").innerText=urlParams.get('last_name')
+    }
+</script>
+<body>
+    <a>
+        register result form
+    </a>
+    first name :<label id="fname">...</label>
+    last name :<label id="lname">...</label>
+
+</body>
+</html>
